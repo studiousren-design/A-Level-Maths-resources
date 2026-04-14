@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Binomial Expansion — Negative &amp; Fractional Index | A-Level Mathematics</title>
+
+<!-- MathJax 3 Configuration -->
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['\\(','\\)']],
+    displayMath: [['\\[','\\]']]
+  },
+  options: {
+    skipHtmlTags: ['script','noscript','style','textarea','pre']
+  },
+  startup: {
+    ready() {
+      MathJax.startup.defaultReady();
+    }
+  }
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+<!-- Fonts: Playfair Display (headings) + Crimson Pro (body) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Crimson+Pro:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap" rel="stylesheet">
+
+<style>
+/* ── Design Tokens ─────────────────────────────────────────────────────────── */
+:root {
+  --bg:        #0e0f1a;
+  --card:      #15172a;
+  --card-dim:  #111220;
+  --border:    #22264a;
+  --border2:   #2d3260;
+  --gold:      #d4a22c;
+  --gold2:     #f0c442;
+  --cream:     #ede0c4;
+  --cream2:    #bfb094;
+  --blue:      #6ab8f0;
+  --purple:    #a888e8;
+  --green:     #4ecf86;
+  --red:       #f06a6a;
+  --text:      #e2dac6;
+  --muted:     #7e8aab;
+  --shadow:    0 4px 24px rgba(0,0,0,0.45);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Crimson Pro', Georgia, 'Times New Roman', serif;
+  font-size: 18px;
+  line-height: 1.8;
+  min-height: 100vh;
+}
+
+/* ── Header ──────────────────────────────────────────────────────────────── */
+.site-header {
+  background: linear-gradient(170deg, #0a0b16 0%, #0e0f1a 100%);
+  border-bottom: 1px solid var(--border);
+  padding: clamp(0.45rem, 1.5vh, 0.9rem) 1.5rem clamp(0.4rem, 1.2vh, 0.75rem);
+  text-align: center;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.site-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(0.95rem, 2.2vw, 1.2rem);
+  color: var(--gold);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+}
+
+.site-subtitle {
+  font-size: 0.72rem;
+  color: var(--muted);
+  font-style: italic;
+  margin-top: 0.15rem;
+  letter-spacing: 0.06em;
+}
+
+.progress-track {
+  width: min(480px, 88%);
+  height: 2px;
+  background: var(--border2);
+  margin: clamp(0.35rem, 0.8vh, 0.6rem) auto 0;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold), var(--gold2));
+  border-radius: 2px;
+  transition: width 0.75s cubic-bezier(.4,0,.2,1);
+  width: 0%;
+}
+
+/* ── Content Layout ──────────────────────────────────────────────────────── */
+.content {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 2.25rem 1rem 5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+}
+
+/* ── Cards ────────────────────────────────────────────────────────────────── */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.85rem;
+  box-shadow: var(--shadow);
+  animation: cardIn 0.48s cubic-bezier(.22,.68,0,1.2) both;
+}
+
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(22px) scale(0.99); }
+  to   { opacity: 1; transform: translateY(0)    scale(1);    }
+}
+
+.card.dimmed {
+  opacity: 0.78;
+  background: var(--card-dim);
+  border-color: rgba(34, 38, 74, 0.5);
+}
+
+/* ── Card Header ─────────────────────────────────────────────────────────── */
+.eyebrow {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--gold);
+  font-weight: 600;
+  margin-bottom: 0.55rem;
+}
+
+.card-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.1rem;
+}
+
+.card-heading h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.18rem;
+  font-weight: 600;
+  flex: 1;
+  line-height: 1.3;
+}
+
+.step-dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--gold);
+  color: #0a0b14;
+  font-size: 0.8rem;
+  font-weight: 800;
+  font-family: 'Crimson Pro', serif;
+  flex-shrink: 0;
+  line-height: 1;
+}
+.step-dot.blue   { background: var(--blue);   color: #08141f; }
+.step-dot.purple { background: var(--purple); color: #120a20; }
+.step-dot.green  { background: var(--green);  color: #031a0e; }
+
+.done-tick { color: var(--green); font-size: 1.1rem; margin-left: auto; flex-shrink: 0; }
+
+/* ── Math Boxes ──────────────────────────────────────────────────────────── */
+.math-box {
+  background: #090a14;
+  border: 1px solid var(--border2);
+  border-left: 3px solid var(--gold);
+  border-radius: 7px;
+  padding: 0.1rem 1rem;
+  margin: 0.5rem 0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.math-box.d1    { border-left-color: var(--blue); }
+.math-box.d2    { border-left-color: var(--purple); }
+.math-box.good  { border-left-color: var(--green); background: rgba(78,207,134,0.03); }
+.math-box.info  { border-left-color: var(--blue);  background: rgba(106,184,240,0.03); }
+
+.math-label {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--muted);
+  margin-bottom: 0.5rem;
+}
+
+/* ── Question Boxes ──────────────────────────────────────────────────────── */
+.q-box {
+  background: rgba(212,162,44,0.04);
+  border: 1px solid rgba(212,162,44,0.22);
+  border-radius: 9px;
+  padding: 1.2rem 1.3rem;
+  margin-top: 1.1rem;
+}
+
+.q-prompt {
+  font-size: 0.97rem;
+  margin-bottom: 0.9rem;
+  color: var(--text);
+}
+.q-prompt strong { color: var(--gold2); }
+
+.input-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.7rem;
+}
+
+.input-grp {
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+}
+
+.inp-lbl {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+}
+
+.q-inp {
+  background: #080910;
+  border: 1px solid var(--border2);
+  border-radius: 5px;
+  padding: 0.5rem 0.8rem;
+  color: var(--text);
+  font-family: 'Crimson Pro', serif;
+  font-size: 1.05rem;
+  transition: border-color 0.2s, background 0.2s;
+}
+.q-inp:focus   { outline: none; border-color: var(--gold); }
+.q-inp.good    { border-color: var(--green);  background: rgba(78,207,134,0.06); }
+.q-inp.bad     { border-color: var(--red);    background: rgba(240,106,106,0.06); }
+.q-inp.coef    { width: 68px; text-align: center; }
+.q-inp.val     { width: 120px; }
+
+.eq-sym {
+  font-size: 1.35rem;
+  color: var(--muted);
+  padding-bottom: 0.35rem;
+  flex-shrink: 0;
+  user-select: none;
+}
+
+/* ── Feedback ─────────────────────────────────────────────────────────────── */
+.feedback {
+  margin-top: 0.8rem;
+  padding: 0.55rem 0.9rem;
+  border-radius: 5px;
+  font-size: 0.88rem;
+  display: none;
+}
+.feedback.visible { display: block; }
+.feedback.ok  { background: rgba(78,207,134,0.1);  border: 1px solid rgba(78,207,134,0.35);  color: var(--green); }
+.feedback.bad { background: rgba(240,106,106,0.1); border: 1px solid rgba(240,106,106,0.35); color: var(--red);   }
+
+/* ── Hint text ────────────────────────────────────────────────────────────── */
+.hint {
+  font-size: 0.87rem;
+  color: var(--muted);
+  font-style: italic;
+  margin-top: 0.65rem;
+  line-height: 1.5;
+}
+
+/* ── Answer reveal strip ──────────────────────────────────────────────────── */
+.ans-strip {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.9rem;
+  padding: 0.75rem 1.1rem;
+  background: rgba(78,207,134,0.07);
+  border: 1px solid rgba(78,207,134,0.28);
+  border-radius: 7px;
+  font-size: 0.97rem;
+  line-height: 1.6;
+}
+.tick { color: var(--green); font-size: 1.15rem; margin-right: 0.15rem; }
+
+/* ── Buttons ──────────────────────────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.52rem 1.35rem;
+  border-radius: 5px;
+  border: none;
+  cursor: pointer;
+  font-family: 'Crimson Pro', serif;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  transition: all 0.18s ease;
+  line-height: 1.2;
+}
+.btn-gold {
+  background: var(--gold);
+  color: #08090e;
+}
+.btn-gold:hover:not([disabled]) { background: var(--gold2); transform: translateY(-1px); }
+.btn-gold[disabled] { opacity: 0.4; cursor: not-allowed; }
+
+.btn-again {
+  background: transparent;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  padding: 0.6rem 1.5rem;
+  font-size: 1.02rem;
+}
+.btn-again:hover { background: rgba(212,162,44,0.1); }
+
+/* ── Selects ──────────────────────────────────────────────────────────────── */
+.sel-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.6rem;
+  margin: 1.05rem 0 1.3rem;
+}
+
+.sel-grp {
+  display: flex;
+  flex-direction: column;
+  gap: 0.32rem;
+}
+.sel-grp label {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.sel-grp select {
+  appearance: none;
+  background: #080910;
+  border: 1px solid var(--border2);
+  border-radius: 5px;
+  padding: 0.5rem 2.2rem 0.5rem 0.85rem;
+  color: var(--text);
+  font-family: 'Crimson Pro', serif;
+  font-size: 1.02rem;
+  cursor: pointer;
+  min-width: 115px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M5 6L0 0h10z' fill='%237e8aab'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.8rem center;
+  transition: border-color 0.2s;
+}
+.sel-grp select:focus { outline: none; border-color: var(--gold); }
+
+/* ── Convergence blocks ───────────────────────────────────────────────────── */
+.conv-q {
+  background: rgba(106,184,240,0.04);
+  border: 1px solid rgba(106,184,240,0.22);
+  border-radius: 9px;
+  padding: 1.1rem 1.3rem;
+  margin: 1rem 0;
+  font-style: italic;
+  line-height: 1.65;
+}
+
+.conv-ans {
+  background: rgba(78,207,134,0.05);
+  border: 1px solid rgba(78,207,134,0.28);
+  border-radius: 9px;
+  padding: 1.3rem 1.4rem;
+  margin-top: 1.1rem;
+  line-height: 1.7;
+}
+
+.converge-word {
+  display: block;
+  text-align: center;
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.6rem, 5vw, 2.1rem);
+  color: var(--green);
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  margin: 0.65rem 0 0.75rem;
+}
+
+/* ── Try-again footer ─────────────────────────────────────────────────────── */
+.try-again {
+  text-align: center;
+  margin-top: 1.6rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+}
+.try-again p {
+  color: var(--muted);
+  font-style: italic;
+  font-size: 0.9rem;
+  margin-bottom: 0.9rem;
+}
+
+/* ── Preview snippet ──────────────────────────────────────────────────────── */
+.preview-wrap { min-height: 1.8rem; margin-bottom: 0.6rem; }
+.preview-txt  { color: var(--muted); font-style: italic; font-size: 0.9rem; }
+
+/* ── Compact prompt (step 2) ──────────────────────────────────────────────── */
+.compact-prompt {
+  font-size: 0.88rem;
+  color: var(--muted);
+  font-style: italic;
+  margin: 0.35rem 0 0.3rem;
+}
+
+/* ── Deriv section separator (appended parts within one card) ─────────────── */
+.deriv-section {
+  margin-top: 0.75rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--border);
+  animation: cardIn 0.38s ease both;
+}
+
+/* ── Responsive ───────────────────────────────────────────────────────────── */
+@media (max-width: 580px) {
+  .card       { padding: 1.3rem; }
+  .content    { padding: 1.4rem 0.7rem 4rem; gap: 1.1rem; }
+  .q-inp.val  { width: 100px; }
+  .math-box   { padding: 0.8rem 0.9rem; }
+  .sel-row    { gap: 1.1rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- ── Site Header ─────────────────────────────────────────────────────────── -->
+<header class="site-header">
+  <div class="site-title">Binomial Expansion — Negative &amp; Fractional Index</div>
+  <div class="site-subtitle">A-Level Pure Mathematics · Series Expansion</div>
+  <div class="progress-track">
+    <div class="progress-fill" id="prog"></div>
+  </div>
+</header>
+
+<!-- ── Main Content (cards injected here) ──────────────────────────────────── -->
+<main class="content" id="content"></main>
+
+
+<script>
+'use strict';
+
+// ── Global State ──────────────────────────────────────────────────────────────
+let K, N, N_TEX, CF;   // K = chosen k, N = chosen n (float), N_TEX = LaTeX string, CF = coefficients
+let cardN = 0;         // card counter for unique IDs
+let derivCard = null;  // shared card for all three coefficient steps
+
+// ── n Options ─────────────────────────────────────────────────────────────────
+const N_OPTS = [
+  { v: -2,   tex: '-2',              label: '-2'          },
+  { v: -1,   tex: '-1',              label: '-1'          },
+  { v: -0.5, tex: '-\\tfrac{1}{2}', label: '-1/2'        },
+  { v:  0.5, tex: '\\tfrac{1}{2}',  label: '1/2'         },
+  { v:  1.5, tex: '\\tfrac{3}{2}',  label: '3/2'         },
+  { v: null, tex: 'n',              label: 'n  (general)' },
+];
+
+// ── Maths Helpers ─────────────────────────────────────────────────────────────
+
+function gcd(a, b) {
+  a = Math.abs(a); b = Math.abs(b);
+  while (b) { const t = b; b = a % b; a = t; }
+  return a;
+}
+
+/**
+ * Convert a number to a LaTeX fraction string.
+ * @param {number} v
+ * @param {boolean} disp  true → \dfrac (display), false → \tfrac (inline)
+ */
+function numTex(v, disp = false) {
+  const fr = disp ? '\\dfrac' : '\\tfrac';
+  if (!isFinite(v)) return '\\infty';
+  if (Math.abs(v - Math.round(v)) < 1e-9) return String(Math.round(v));
+  for (let d = 2; d <= 120; d++) {
+    const n = Math.round(v * d);
+    if (Math.abs(n / d - v) < 1e-9) {
+      const g = gcd(Math.abs(n), d);
+      const rn = n / g, rd = d / g;
+      if (rd === 1) return String(rn);
+      return rn < 0 ? `-${fr}{${-rn}}{${rd}}` : `${fr}{${rn}}{${rd}}`;
+    }
+  }
+  return v.toFixed(4).replace(/\.?0+$/, '');
+}
+
+/**
+ * Parse a user-typed value: accepts "3/8", "0.375", "-1", "-3/2", etc.
+ */
+function parseVal(s) {
+  s = (s || '').trim();
+  const m = s.match(/^(-?\d+(?:\.\d+)?)\s*\/\s*(-?\d+(?:\.\d+)?)$/);
+  if (m) return parseFloat(m[1]) / parseFloat(m[2]);
+  return parseFloat(s);
+}
+
+/**
+ * Evaluate a symbolic expression in n at a numeric test value.
+ * Handles: 2n, n(n-1), n^2-n, 3!, n*(n-1)/2, etc.
+ */
+function evalAtN(expr, nVal) {
+  try {
+    let s = String(expr).trim()
+      .replace(/\s+/g, '')
+      .replace(/\^/g, '**')                              // n^2  → n**2
+      .replace(/(\d)(n)/gi, '$1*$2')                     // 2n   → 2*n
+      .replace(/n\(/gi, 'n*(')                           // n(   → n*(
+      .replace(/\)\(/g, ')*(')                            // )(   → )*(
+      .replace(/\)(n)/gi, ')*$1')                        // )n   → )*n
+      .replace(/\)(\d)/g, ')*$1')                        // )2   → )*2
+      .replace(/(\d+)!/g, (_, p) => {                    // 3!   → 6
+        let f = 1;
+        for (let i = 2; i <= parseInt(p); i++) f *= i;
+        return f;
+      })
+      .replace(/n/gi, `(${nVal})`);                      // n    → (3.7)
+    return new Function(`return (${s})`)();
+  } catch (e) { return NaN; }
+}
+
+/**
+ * Check a symbolic expression (in n) against an expected function at two test points.
+ * Using two distinct irrational-ish values prevents accidental matches.
+ */
+function checkSymbolicValue(userExpr, expectedFn) {
+  const T1 = 3.7, T2 = 7.3;
+  const u1 = evalAtN(userExpr, T1), u2 = evalAtN(userExpr, T2);
+  const e1 = expectedFn(T1),        e2 = expectedFn(T2);
+  return isFinite(u1) && isFinite(u2)
+      && Math.abs(u1 - e1) < 0.01
+      && Math.abs(u2 - e2) < 0.01;
+}
+
+/**
+ * Same flow as checkAns but validates the value symbolically via checkSymbolicValue.
+ */
+function checkAnsSymbolic(coefEl, valEl, fbEl, expCoef, expFn, onOk) {
+  const userCoef = coefEl.value.trim().toLowerCase();
+  const coefOk   = userCoef === expCoef.toLowerCase();
+  const valOk    = checkSymbolicValue(valEl.value, expFn);
+
+  coefEl.classList.remove('good', 'bad');
+  valEl.classList.remove('good', 'bad');
+  coefEl.classList.add(coefOk ? 'good' : 'bad');
+  valEl.classList.add(valOk  ? 'good' : 'bad');
+
+  fbEl.classList.add('visible');
+
+  if (coefOk && valOk) {
+    fbEl.className = 'feedback ok visible';
+    fbEl.innerHTML = '✓ &nbsp;Correct! Moving on&hellip;';
+    onOk();
+  } else {
+    fbEl.className = 'feedback bad visible';
+    if (!coefOk && !valOk)
+      fbEl.textContent = '✗  Both entries are incorrect. Check the letter and try a different equivalent form.';
+    else if (!coefOk)
+      fbEl.textContent = '✗  The coefficient letter is incorrect. Which one does substituting x = 0 isolate?';
+    else
+      fbEl.textContent = '✗  The expression is not equivalent to the expected answer — try expanding or factorising it differently.';
+  }
+}
+
+/**
+ * Build the LaTeX string for (1 ± |k|x)^{exponent_tex}.
+ */
+function binomTex(k, expTex) {
+  const ak = Math.abs(k);
+  const inner = ak === 1
+    ? (k > 0 ? '1 + x' : '1 - x')
+    : (k > 0 ? `1 + ${ak}x` : `1 - ${ak}x`);
+  return `(${inner})^{${expTex}}`;
+}
+
+/**
+ * Build the LaTeX string for the series: a + bx + cx^2 + dx^3 + ...
+ * All fractions use dfrac since this goes inside \[ \].
+ */
+function seriesTex(a, b, c, d) {
+  const termParts = (coef, xPart) => {
+    if (Math.abs(coef) < 1e-12) return null;
+    const abs  = Math.abs(coef);
+    const sign = coef > 0 ? '+' : '-';
+    const ct   = numTex(abs, true);
+    const cp   = ct === '1' ? '' : ct;
+    return { sign, body: `${cp}${xPart}` };
+  };
+
+  // Build string
+  let s = numTex(a, true);  // always "1"
+  for (const [coef, xp] of [[b, 'x'], [c, 'x^{2}'], [d, 'x^{3}']]) {
+    const t = termParts(coef, xp);
+    if (t) s += ` ${t.sign} ${t.body}`;
+  }
+  return s + ' + \\cdots';
+}
+
+/**
+ * Symbolic series for (1+kx)^n when n is kept general.
+ * k is a known integer; n stays as a symbol.
+ */
+function seriesTexSymbolic(k) {
+  const terms = ['1'];
+
+  // b = kn
+  const bSign = k >= 0 ? '+' : '-';
+  const bAbs  = Math.abs(k);
+  terms.push(`${bSign} ${bAbs === 1 ? '' : bAbs}nx`);
+
+  // c = k²n(n-1)/2  — k² is always positive
+  const k2 = k ** 2;
+  const g2 = gcd(k2, 2);
+  const cn = k2 / g2, cd = 2 / g2;
+  const cCoef = cd === 1
+    ? (cn === 1 ? '' : `${cn}`)
+    : `\\dfrac{${cn}}{${cd}}`;
+  terms.push(`+ ${cCoef}n(n-1)x^{2}`);
+
+  // d = k³n(n-1)(n-2)/6
+  const k3 = k ** 3;
+  const dSign = k3 >= 0 ? '+' : '-';
+  const dk3abs = Math.abs(k3);
+  const g3 = gcd(dk3abs, 6);
+  const dn = dk3abs / g3, dd = 6 / g3;
+  const dCoef = dd === 1
+    ? (dn === 1 ? '' : `${dn}`)
+    : `\\dfrac{${dn}}{${dd}}`;
+  terms.push(`${dSign} ${dCoef}n(n-1)(n-2)x^{3}`);
+
+  terms.push('+ \\cdots');
+  return terms.join(' ');
+}
+
+// ── DOM Helpers ───────────────────────────────────────────────────────────────
+
+function setProgress(n, total = 6) {
+  document.getElementById('prog').style.width = `${Math.round((n / total) * 100)}%`;
+}
+
+/**
+ * Create a new card, append to content area, typeset its maths, scroll into view.
+ * Returns the card element.
+ */
+function appendCard(html) {
+  const id = `card-${++cardN}`;
+  const el = document.createElement('div');
+  el.id = id;
+  el.className = 'card';
+  el.innerHTML = html;
+  document.getElementById('content').appendChild(el);
+  typeset(el);
+  // Smooth scroll after a brief delay to allow render
+  setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 60);
+  return el;
+}
+
+async function typeset(el) {
+  try {
+    if (window.MathJax?.startup?.promise) await MathJax.startup.promise;
+    if (window.MathJax?.typesetPromise) await MathJax.typesetPromise([el]);
+  } catch (e) { /* silently ignore render errors */ }
+}
+
+/**
+ * Core answer-checking logic. Compares coefficient letter and numeric value.
+ * Calls onOk() if both are correct.
+ */
+function checkAns(coefEl, valEl, fbEl, expCoef, expVal, onOk) {
+  const userCoef = coefEl.value.trim().toLowerCase();
+  const userVal  = parseVal(valEl.value);
+
+  coefEl.classList.remove('good', 'bad');
+  valEl.classList.remove('good', 'bad');
+
+  const coefOk = userCoef === expCoef.toLowerCase();
+  const valOk  = !isNaN(userVal) && Math.abs(userVal - expVal) < 0.01;
+
+  coefEl.classList.add(coefOk ? 'good' : 'bad');
+  valEl.classList.add(valOk  ? 'good' : 'bad');
+
+  fbEl.classList.add('visible');
+
+  if (coefOk && valOk) {
+    fbEl.className = 'feedback ok visible';
+    fbEl.innerHTML = '✓ &nbsp;Correct! Moving on&hellip;';
+    onOk();
+  } else {
+    fbEl.className = 'feedback bad visible';
+    if (!coefOk && !valOk)
+      fbEl.textContent = '✗  Both entries are incorrect — check the coefficient letter and re-calculate the value.';
+    else if (!coefOk)
+      fbEl.textContent = '✗  The coefficient letter is incorrect. Which one are you isolating by substituting x = 0?';
+    else
+      fbEl.textContent = '✗  The value is incorrect. Substitute x = 0 carefully and simplify.';
+  }
+}
+
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// STEP 0 — Setup Card
+// ═══════════════════════════════════════════════════════════════════════════════
+
+function renderSetup() {
+  setProgress(0);
+
+  const html = `
+    <div class="eyebrow">Step 1 of 6 &mdash; Setup</div>
+    <div class="card-heading">
+      <span class="step-dot">1</span>
+      <h2>Choose Your Values of \\( k \\) and \\( n \\)</h2>
+    </div>
+
+    <p>The binomial expansion of \\( (1 + kx)^{n} \\) for negative or fractional \\( n \\) produces an
+    <strong>infinite series</strong>. Select \\( k \\) and \\( n \\) below to begin exploring it.</p>
+
+    <div class="sel-row">
+      <div class="sel-grp">
+        <label>Constant &nbsp;<em>k</em></label>
+        <select id="sel-k">
+          <option value="">— choose —</option>
+          ${[-3,-2,-1,1,2,3].map(v =>
+            `<option value="${v}">${v > 0 ? '+' + v : v}</option>`
+          ).join('')}
+        </select>
+      </div>
+      <div class="sel-grp">
+        <label>Index &nbsp;<em>n</em></label>
+        <select id="sel-n">
+          <option value="">— choose —</option>
+          ${N_OPTS.map((o, i) =>
+            `<option value="${i}">${o.label}</option>`
+          ).join('')}
+        </select>
+      </div>
+    </div>
+
+    <div class="preview-wrap" id="preview">
+      <span class="preview-txt">Choose \\( k \\) and \\( n \\) above to preview the expression.</span>
+    </div>
+
+    <button class="btn btn-gold" id="begin-btn" onclick="beginActivity()">
+      Begin Exploration &nbsp;&#8594;
+    </button>
+  `;
+
+  const card = appendCard(html);
+  card.querySelector('#sel-k').addEventListener('change', updatePreview);
+  card.querySelector('#sel-n').addEventListener('change', updatePreview);
+}
+
+function updatePreview() {
+  const kv = document.getElementById('sel-k').value;
+  const nv = document.getElementById('sel-n').value;
+  const prev = document.getElementById('preview');
+  if (kv !== '' && nv !== '') {
+    const k    = parseInt(kv);
+    const nOpt = N_OPTS[parseInt(nv)];
+    const expr = binomTex(k, nOpt.tex);
+    prev.innerHTML = `<span class="preview-txt">You will expand: \\( f(x) = ${expr} \\)</span>`;
+    typeset(prev);
+  } else {
+    prev.innerHTML = '<span class="preview-txt">Choose \\( k \\) and \\( n \\) above to preview the expression.</span>';
+    typeset(prev);
+  }
+}
+
+function beginActivity() {
+  const kv = document.getElementById('sel-k').value;
+  const nv = document.getElementById('sel-n').value;
+  if (!kv || !nv) { alert('Please select both k and n to continue.'); return; }
+
+  K     = parseInt(kv);
+  const opt = N_OPTS[parseInt(nv)];
+  N     = opt.v;
+  N_TEX = opt.tex;
+
+  // Pre-compute coefficients (null when n is kept symbolic)
+  CF = {
+    a: 1,
+    b: N !== null ? K * N                          : null,
+    c: N !== null ? K**2 * N * (N - 1) / 2        : null,
+    d: N !== null ? K**3 * N * (N - 1) * (N-2)/6  : null,
+    // Functions for symbolic n-checking (always defined)
+    bFn: nv => K * nv,
+    cFn: nv => K**2 * nv * (nv - 1) / 2,
+  };
+
+  // Lock setup card
+  const setupCard = document.getElementById('card-1');
+  setupCard.classList.add('dimmed');
+  setupCard.querySelector('#sel-k').disabled = true;
+  setupCard.querySelector('#sel-n').disabled = true;
+  const beginBtn = setupCard.querySelector('#begin-btn');
+  if (beginBtn) beginBtn.remove();
+  setupCard.querySelector('.card-heading').insertAdjacentHTML('beforeend',
+    '<span class="done-tick">&#10003;</span>');
+
+  setProgress(1);
+  renderStep1();
+}
+
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// STEPS 2–4 (combined) — one card that grows as each answer is confirmed
+// ═══════════════════════════════════════════════════════════════════════════════
+
+/** Append a new section to the shared derivCard and typeset it. */
+function appendSection(htmlStr) {
+  const wrapper = document.createElement('div');
+  wrapper.className = 'deriv-section';
+  wrapper.innerHTML = htmlStr;
+  derivCard.appendChild(wrapper);
+  typeset(wrapper);
+  setTimeout(() => wrapper.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 80);
+  return wrapper;
+}
+
+function qPrompt() {
+  return `<p class="q-prompt">By substituting \\( x = 0 \\), enter the
+    <strong>coefficient name</strong> and its <strong>numerical value</strong>:</p>`;
+}
+
+function qInputRow(coefId, valId, btnId, onclick, valPlaceholder = 'enter value') {
+  return `
+    <div class="input-row">
+      <div class="input-grp">
+        <span class="inp-lbl">Coefficient</span>
+        <input class="q-inp coef" id="${coefId}" type="text" maxlength="2"
+               placeholder="a, b…" autocomplete="off" spellcheck="false">
+      </div>
+      <span class="eq-sym">=</span>
+      <div class="input-grp">
+        <span class="inp-lbl">Value</span>
+        <input class="q-inp val" id="${valId}" type="text"
+               placeholder="${valPlaceholder}" autocomplete="off">
+      </div>
+      <div class="input-grp" style="align-self:flex-end">
+        <button class="btn btn-gold" id="${btnId}" onclick="${onclick}()">Check</button>
+      </div>
+    </div>`;
+}
+
+// ── Part 1: f(x) ──────────────────────────────────────────────────────────────
+function renderStep1() {
+  const binom = binomTex(K, N_TEX);
+
+  const html = `
+    <div class="eyebrow">Step 2 of 4 &mdash; Coefficients from Derivatives</div>
+    <div class="card-heading" style="margin-bottom:0.5rem">
+      <span class="step-dot">2</span>
+      <h2>Expanding as a Power Series</h2>
+    </div>
+
+    <div class="math-box" style="margin:0 0 0">
+      \\[ f(x) = ${binom} = a + bx + cx^{2} + dx^{3} + \\cdots \\]
+    </div>
+    <div id="q1-wrap">
+      <p class="compact-prompt">By substituting \\( x = 0 \\),</p>
+      <div class="input-row" style="gap:0.5rem;margin-top:0.25rem">
+        <div class="input-grp">
+          <span class="inp-lbl">Coefficient</span>
+          <input class="q-inp coef" id="q1-coef" type="text" maxlength="2"
+                 placeholder="a, b…" autocomplete="off" spellcheck="false">
+        </div>
+        <span class="eq-sym">=</span>
+        <div class="input-grp">
+          <span class="inp-lbl">Value</span>
+          <input class="q-inp val" id="q1-val" type="text"
+                 placeholder="enter value" autocomplete="off">
+        </div>
+        <div class="input-grp" style="align-self:flex-end">
+          <button class="btn btn-gold" id="q1-btn" onclick="checkQ1()">Check</button>
+        </div>
+      </div>
+      <div class="feedback" id="q1-fb"></div>
+    </div>
+  `;
+
+  derivCard = appendCard(html);
+}
+
+function checkQ1() {
+  const coefEl = document.getElementById('q1-coef');
+  const valEl  = document.getElementById('q1-val');
+  const fbEl   = document.getElementById('q1-fb');
+
+  checkAns(coefEl, valEl, fbEl, 'a', 1, () => {
+    coefEl.disabled = true;
+    valEl.disabled  = true;
+    document.getElementById('q1-btn').style.display = 'none';
+    setTimeout(() => { setProgress(2); addDerivPart1(); }, 750);
+  });
+}
+
+// ── Part 2: f′(x) ─────────────────────────────────────────────────────────────
+function addDerivPart1() {
+  const nMinus1Tex   = N === null ? 'n-1' : numTex(N - 1);
+  const derivBinom   = binomTex(K, nMinus1Tex);
+  // Coefficient kn: numeric when n is known, symbolic when n is general
+  const derivCoefTex = N === null
+    ? (Math.abs(K) === 1 ? (K > 0 ? 'n' : '-n') : `${K}n`)
+    : numTex(K * N, true);
+  const valPlaceholder = N === null ? 'expression in n' : 'enter value';
+
+  appendSection(`
+    <div class="math-box d1" style="margin:0 0 0">
+      \\[ f'(x) = ${derivCoefTex} \\cdot ${derivBinom} = b + 2cx + 3dx^{2} + \\cdots \\]
+    </div>
+    <div id="q2-wrap">
+      <p class="compact-prompt">By substituting \\( x = 0 \\),${N === null ? ` <em style="font-size:0.82em">(use numbers for k, e.g. ${Math.abs(K) === 1 ? 'n' : K + 'n'})</em>` : ''}</p>
+      <div class="input-row" style="gap:0.5rem;margin-top:0.25rem">
+        <div class="input-grp">
+          <span class="inp-lbl">Coefficient</span>
+          <input class="q-inp coef" id="q2-coef" type="text" maxlength="2"
+                 placeholder="a, b…" autocomplete="off" spellcheck="false">
+        </div>
+        <span class="eq-sym">=</span>
+        <div class="input-grp">
+          <span class="inp-lbl">Value</span>
+          <input class="q-inp val" id="q2-val" type="text"
+                 placeholder="${valPlaceholder}" autocomplete="off">
+        </div>
+        <div class="input-grp" style="align-self:flex-end">
+          <button class="btn btn-gold" id="q2-btn" onclick="checkQ2()">Check</button>
+        </div>
+      </div>
+      <div class="feedback" id="q2-fb"></div>
+    </div>
+  `);
+}
+
+function checkQ2() {
+  const coefEl = document.getElementById('q2-coef');
+  const valEl  = document.getElementById('q2-val');
+  const fbEl   = document.getElementById('q2-fb');
+
+  const proceed = () => {
+    coefEl.disabled = true;
+    valEl.disabled  = true;
+    document.getElementById('q2-btn').style.display = 'none';
+    setTimeout(() => { setProgress(3); addDerivPart2(); }, 750);
+  };
+
+  if (N === null) {
+    checkAnsSymbolic(coefEl, valEl, fbEl, 'b', CF.bFn, proceed);
+  } else {
+    checkAns(coefEl, valEl, fbEl, 'b', CF.b, proceed);
+  }
+}
+
+// ── Part 3: f′′(x) ────────────────────────────────────────────────────────────
+function addDerivPart2() {
+  const nMinus2Tex  = N === null ? 'n-2' : numTex(N - 2);
+  const deriv2Binom = binomTex(K, nMinus2Tex);
+
+  // Coefficient k²n(n-1): numeric or symbolic
+  let k2nn1Tex;
+  if (N === null) {
+    const k2 = K ** 2;
+    k2nn1Tex = k2 === 1 ? 'n(n-1)' : `${k2}n(n-1)`;
+  } else {
+    k2nn1Tex = numTex(K**2 * N * (N - 1), true);
+  }
+
+  const valPlaceholder = N === null ? 'expression in n' : 'e.g. 3/8 or 1.5';
+
+  appendSection(`
+    <div class="math-box d2" style="margin:0 0 0">
+      \\[ f''(x) = ${k2nn1Tex} \\cdot ${deriv2Binom} = 2c + 6dx + \\cdots \\]
+    </div>
+    <div id="q3-wrap">
+      <p class="compact-prompt">By substituting \\( x = 0 \\),${N === null ? ' <em style="font-size:0.82em">(accepted forms: n(n-1)/2, n^2/2-n/2, etc.)</em>' : ''}</p>
+      <div class="input-row" style="gap:0.5rem;margin-top:0.25rem">
+        <div class="input-grp">
+          <span class="inp-lbl">Coefficient</span>
+          <input class="q-inp coef" id="q3-coef" type="text" maxlength="2"
+                 placeholder="a, b…" autocomplete="off" spellcheck="false">
+        </div>
+        <span class="eq-sym">=</span>
+        <div class="input-grp">
+          <span class="inp-lbl">Value</span>
+          <input class="q-inp val" id="q3-val" type="text"
+                 placeholder="${valPlaceholder}" autocomplete="off">
+        </div>
+        <div class="input-grp" style="align-self:flex-end">
+          <button class="btn btn-gold" id="q3-btn" onclick="checkQ3()">Check</button>
+        </div>
+      </div>
+      <div class="feedback" id="q3-fb"></div>
+    </div>
+  `);
+}
+
+function checkQ3() {
+  const coefEl = document.getElementById('q3-coef');
+  const valEl  = document.getElementById('q3-val');
+  const fbEl   = document.getElementById('q3-fb');
+
+  const proceed = () => {
+    coefEl.disabled = true;
+    valEl.disabled  = true;
+    document.getElementById('q3-btn').style.display = 'none';
+    derivCard.querySelector('.card-heading').insertAdjacentHTML('beforeend',
+      '<span class="done-tick">&#10003;</span>');
+    setTimeout(() => { setProgress(4); renderReveal(); }, 750);
+  };
+
+  if (N === null) {
+    checkAnsSymbolic(coefEl, valEl, fbEl, 'c', CF.cFn, proceed);
+  } else {
+    checkAns(coefEl, valEl, fbEl, 'c', CF.c, proceed);
+  }
+}
+
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// STEP 4 — Full expansion reveal
+// ═══════════════════════════════════════════════════════════════════════════════
+
+function renderReveal() {
+  const binom = binomTex(K, N_TEX);
+  const st    = N === null ? seriesTexSymbolic(K) : seriesTex(CF.a, CF.b, CF.c, CF.d);
+  const expansionLabel = N === null
+    ? `Expansion with \\(k = ${K}\\), keeping \\(n\\) general`
+    : `Expansion &mdash; first four terms with \\(k = ${K}\\), \\(n = ${N_TEX}\\)`;
+
+  // General formula — simplified when k = ±1 since those are the most useful standard forms
+  let generalFormula, formulaLabel;
+  if (K === 1) {
+    generalFormula = `(1 + x)^{n} = 1 + \\frac{n}{1!}\\,x + \\frac{n(n-1)}{2!}\\,x^{2} + \\frac{n(n-1)(n-2)}{3!}\\,x^{3} + \\cdots`;
+    formulaLabel   = 'Standard form &mdash; valid for all real \\(n\\), &nbsp;\\(|x| < 1\\)';
+  } else if (K === -1) {
+    generalFormula = `(1 - x)^{n} = 1 - \\frac{n}{1!}\\,x + \\frac{n(n-1)}{2!}\\,x^{2} - \\frac{n(n-1)(n-2)}{3!}\\,x^{3} + \\cdots`;
+    formulaLabel   = 'Standard form &mdash; valid for all real \\(n\\), &nbsp;\\(|x| < 1\\)';
+  } else {
+    generalFormula = `(1 + kx)^{n} = 1 + \\frac{n}{1!}\\,kx + \\frac{n(n-1)}{2!}\\,k^{2}x^{2} + \\frac{n(n-1)(n-2)}{3!}\\,k^{3}x^{3} + \\cdots`;
+    formulaLabel   = 'General formula &mdash; valid for all real \\(n\\)';
+  }
+
+  const html = `
+    <div class="eyebrow">Step 3 of 4 &mdash; Full Expansion</div>
+    <div class="card-heading">
+      <span class="step-dot green">3</span>
+      <h2>The Complete Binomial Expansion</h2>
+    </div>
+
+    <p>Assembling all the coefficients derived above:</p>
+
+    <div class="math-box good">
+      <div class="math-label">${expansionLabel}</div>
+      \\[ ${binom} = ${st} \\]
+    </div>
+
+    <div class="math-box good" style="margin-top:0.7rem">
+      <div class="math-label">${formulaLabel}</div>
+      \\[ ${generalFormula} \\]
+    </div>
+
+    <p style="margin-top:1rem">
+      Unlike the binomial expansion for positive integer \\(n\\), this series has
+      <em>infinitely many terms</em>. It is only valid for certain values of \\(x\\).
+    </p>
+
+    <div style="margin-top:1.2rem">
+      <button class="btn btn-gold" id="reveal-next" onclick="renderConvergence()">
+        Continue &nbsp;&#8594;
+      </button>
+    </div>
+  `;
+  appendCard(html);
+}
+
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// STEP 5 — Convergence question
+// ═══════════════════════════════════════════════════════════════════════════════
+
+function renderConvergence() {
+  const btn = document.getElementById('reveal-next');
+  if (btn) btn.style.display = 'none';
+
+  setProgress(5);
+
+  const kxStr = K === 1 ? 'x' : K === -1 ? '-x' : `${K}x`;
+
+  const html = `
+    <div class="eyebrow">Step 4 of 4 &mdash; Validity Condition</div>
+    <div class="card-heading">
+      <span class="step-dot green">4</span>
+      <h2>When is the Expansion Valid?</h2>
+    </div>
+
+    <p>The expansion is only valid when the following condition holds:</p>
+
+    <div class="math-box info">
+      \\[ -1 \\;<\\; ${kxStr} \\;<\\; 1 \\]
+    </div>
+
+    <div class="conv-q">
+      &#128161; &nbsp;<strong>Think about it:</strong> &nbsp;
+      \\( ${kxStr} \\) must satisfy \\( -1 < ${kxStr} < 1 \\). &nbsp;
+      Why is this condition necessary?
+    </div>
+
+    <button class="btn btn-gold" id="conv-next" onclick="revealConvergence()">
+      Reveal Answer &nbsp;&#8594;
+    </button>
+  `;
+  appendCard(html);
+}
+
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// STEP 6 — Convergence answer
+// ═══════════════════════════════════════════════════════════════════════════════
+
+function revealConvergence() {
+  const btn = document.getElementById('conv-next');
+  if (btn) btn.style.display = 'none';
+
+  setProgress(6);
+
+  const kxStr   = K === 1 ? 'x' : K === -1 ? '-x' : `${K}x`;
+  const absK    = Math.abs(K);
+  const xBound  = numTex(1 / absK, true);
+
+  const html = `
+    <div class="eyebrow">Answer Revealed</div>
+    <div class="card-heading">
+      <span class="step-dot green">&#10003;</span>
+      <h2>Convergence &mdash; the Key Condition</h2>
+    </div>
+
+    <div class="conv-ans">
+      <p>
+        \\( ${kxStr} \\) must satisfy this condition such that the series will
+      </p>
+      <strong class="converge-word">CONVERGE.</strong>
+      <p>
+        When \\( |${kxStr}| \\geq 1 \\), the terms of the series do not tend to zero
+        &mdash; the partial sums grow without bound, and no finite value exists
+        for the sum. The expansion becomes <strong>invalid</strong> outside this range.
+      </p>
+    </div>
+
+    <div class="math-box" style="margin-top:1.1rem">
+      <div class="math-label">Equivalent restriction on \\(x\\)</div>
+      \\[ |${kxStr}| < 1 \\;\\iff\\; |x| < \\frac{1}{${absK}} = ${xBound} \\]
+    </div>
+
+    <p style="margin-top:1rem; color:var(--muted); font-size:0.93rem; font-style:italic">
+      This is a fundamental property of power series: they converge only within
+      their <em>radius of convergence</em>.
+    </p>
+
+    <div class="try-again">
+      <p>Explore another expansion with a different choice of \\(k\\) and \\(n\\).</p>
+      <button class="btn btn-again" onclick="tryAgain()">
+        &#8635; &nbsp;Try Again with New Values
+      </button>
+    </div>
+  `;
+  appendCard(html);
+}
+
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// Reset
+// ═══════════════════════════════════════════════════════════════════════════════
+
+function tryAgain() {
+  K = N = N_TEX = CF = undefined;
+  cardN = 0;
+  document.getElementById('content').innerHTML = '';
+  setProgress(0);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  renderSetup();
+}
+
+
+// ── Boot ──────────────────────────────────────────────────────────────────────
+renderSetup();
+</script>
+</body>
+</html>
