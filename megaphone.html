@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Megaphone</title>
+<style>
+:root{color-scheme:dark;--bg:#111;--ink:#f4f4f4;--on:#ff4f00;--dim:#2a2a2a}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.4 ui-sans-serif,-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:24px;-webkit-user-select:none;user-select:none}
+#btn{width:min(70vw,320px);aspect-ratio:1;border-radius:50%;border:0;background:var(--dim);color:var(--ink);font:700 28px/1.1 inherit;font-family:inherit;cursor:pointer;box-shadow:0 0 0 0 var(--on);transition:background .15s}
+#btn.on{background:var(--on);color:#111}
+#meter{width:min(80vw,360px);height:14px;border-radius:7px;background:var(--dim);overflow:hidden}
+#lvl{height:100%;width:0;background:var(--on)}
+label{display:flex;flex-direction:column;gap:8px;width:min(80vw,360px);font-size:15px}
+input[type=range]{width:100%;height:44px;accent-color:var(--on)}
+.row{flex-direction:row;align-items:center;gap:12px}
+.row input{width:24px;height:24px;accent-color:var(--on)}
+#msg{min-height:1.4em;font-size:15px;text-align:center;max-width:360px;opacity:.85}
+</style>
+</head>
+<body>
+<button id="btn" type="button">Tap to<br>start</button>
+<div id="meter"><div id="lvl"></div></div>
+<label>Volume boost <span id="gv">×2.0</span>
+  <input id="gain" type="range" min="1" max="6" step="0.5" value="2">
+</label>
+<label class="row"><input id="guard" type="checkbox" checked> Feedback guard (turn off if your voice sounds choppy)</label>
+<div id="msg">Hold the phone's microphone near your mouth and point the speaker away from it.</div>
+<script>
+{
+const btn=document.getElementById('btn'),lvl=document.getElementById('lvl'),
+      gainEl=document.getElementById('gain'),gv=document.getElementById('gv'),
+      guard=document.getElementById('guard'),msg=document.getElementById('msg');
+let ctx=null,stream=null,gainNode=null,analyser=null,raf=0,wake=null;
+
+async function start(){
+  try{
+    stream=await navigator.mediaDevices.getUserMedia({audio:{
+      echoCancellation:guard.checked,noiseSuppression:guard.checked,autoGainControl:false}});
+  }catch(e){
+    msg.textContent='Microphone blocked: '+e.name+'. Check Chrome site settings → Microphone.';return;
+  }
+  ctx=new (window.AudioContext||window.webkitAudioContext)({latencyHint:'interactive'});
+  await ctx.resume();
+  const src=ctx.createMediaStreamSource(stream);
+  const hp=ctx.createBiquadFilter();hp.type='highpass';hp.frequency.value=150;
+  const lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=4500;
+  gainNode=ctx.createGain();gainNode.gain.value=+gainEl.value;
+  const comp=ctx.createDynamicsCompressor();
+  comp.threshold.value=-18;comp.knee.value=10;comp.ratio.value=8;comp.attack.value=0.003;comp.release.value=0.15;
+  analyser=ctx.createAnalyser();analyser.fftSize=512;
+  src.connect(hp).connect(lp).connect(gainNode).connect(comp).connect(ctx.destination);
+  comp.connect(analyser);
+  btn.classList.add('on');btn.innerHTML='LIVE<br><small style="font-size:16px">tap to stop</small>';
+  msg.textContent='Squealing? Lower the boost or turn the phone volume down a notch.';
+  try{wake=await navigator.wakeLock.request('screen')}catch(e){}
+  meter();
+}
+function stop(){
+  cancelAnimationFrame(raf);
+  if(stream)stream.getTracks().forEach(t=>t.stop());
+  if(ctx)ctx.close();
+  if(wake){wake.release().catch(()=>{});wake=null}
+  ctx=stream=gainNode=analyser=null;
+  lvl.style.width='0';
+  btn.classList.remove('on');btn.innerHTML='Tap to<br>start';
+  msg.textContent='Stopped.';
+}
+function meter(){
+  const d=new Uint8Array(analyser.fftSize);
+  const tick=()=>{
+    if(!analyser)return;
+    analyser.getByteTimeDomainData(d);
+    let peak=0;for(const v of d)peak=Math.max(peak,Math.abs(v-128));
+    lvl.style.width=Math.min(100,peak/128*140)+'%';
+    raf=requestAnimationFrame(tick);
+  };tick();
+}
+btn.addEventListener('click',()=>ctx?stop():start());
+gainEl.addEventListener('input',()=>{
+  gv.textContent='×'+(+gainEl.value).toFixed(1);
+  if(gainNode)gainNode.gain.setTargetAtTime(+gainEl.value,ctx.currentTime,0.02);
+});
+guard.addEventListener('change',()=>{if(ctx){stop();start()}});
+}
+</script>
+</body>
+</html>
